@@ -23,7 +23,7 @@
     return out + '</g>';
   }
   function mark(el) {
-    var size = el.dataset.size ? +el.dataset.size : Math.min(380, window.innerWidth - 48);
+    var size = (el.dataset.sizeSm && window.innerWidth <= 700) ? +el.dataset.sizeSm : el.dataset.size ? +el.dataset.size : Math.min(380, window.innerWidth - 48);
     var disc = el.dataset.disc === '1';
     var uid = 'm' + (n++);
     var s = 7;

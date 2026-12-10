@@ -10,6 +10,25 @@
     nodes[el.dataset.k] = { el: el, x: +el.dataset.x / 100, y: +el.dataset.y / 100,
       d: 12 + rnd() * 16, side: (rnd() - .5) * 14, delay: rnd() * 1.6, ph: rnd() * 6.28 };
   });
+  // lineage: an unnamed field of small stars around the edge, many teachers and many rooms
+  var field = svg.querySelector('.lineage');
+  if (field) {
+    var fs = 5, made = 0;
+    function frnd() { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; }
+    var ns = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 420 && made < 190; i++) {
+      var a = frnd() * 6.2832, t = 1.06 + frnd() * 0.42;
+      var fx = 50 + 50 * t * Math.cos(a), fy = 50 + 50 * t * Math.sin(a);
+      if (fx < -14 || fx > 114 || fy < -8 || fy > 110) continue;
+      var c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', fx.toFixed(2) + '%'); c.setAttribute('cy', fy.toFixed(2) + '%');
+      c.setAttribute('r', (0.6 + frnd() * 1.1).toFixed(2));
+      c.setAttribute('class', 'star');
+      c.style.animationDelay = (-frnd() * 7).toFixed(2) + 's';
+      c.style.animationDuration = (4 + frnd() * 5).toFixed(2) + 's';
+      field.appendChild(c); made++;
+    }
+  }
   var lines = Array.prototype.slice.call(svg.querySelectorAll('line'));
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
