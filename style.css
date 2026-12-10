@@ -49,7 +49,7 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--rule);
 }
 .home .top { justify-content: flex-end; border-bottom-color: transparent; }
-.brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; font: 500 1.55rem/1 var(--serif); letter-spacing: -0.01em; }
+.brand { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; font: 500 1.12rem/1 var(--mono); letter-spacing: 0.06em; }
 .topnav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
 .topnav a {
   font: 500 0.7rem/1 var(--mono);
@@ -206,3 +206,11 @@ p:last-child { margin-bottom: 0; }
 .page.home .headline { font: italic 400 clamp(1.45rem, 2.2vw, 1.8rem)/1.2 var(--serif); letter-spacing: 0; color: var(--lilac); margin-bottom: 0.7rem; }
 .page.home .lede { font: 400 0.92rem/1.6 var(--sans); color: #a9a0d6; max-width: 31rem; margin-bottom: 1.6rem; }
 .page.home .btn { font-size: 0.66rem; padding: 0.62rem 1rem; }
+
+/* inner pages: the header is a dark band, like the front page, so the logo
+   floats free of its disc and the wordmark and links read in lilac */
+.page:not(.home) .top { background: var(--night); border-bottom-color: #2f2857; }
+.page:not(.home) .brand { color: var(--lilac); }
+.page:not(.home) .topnav a { color: var(--lilac-2); }
+.page:not(.home) .topnav a:hover,
+.page:not(.home) .topnav a[aria-current="page"] { color: var(--accent); }

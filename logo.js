@@ -23,8 +23,11 @@
     return out + '</g>';
   }
   function mark(el) {
-    var size = el.dataset.size ? +el.dataset.size : Math.min(380, window.innerWidth - 48);
-    var disc = el.dataset.disc === '1';
+    // The header mark on inner pages draws at 52px, large enough for the
+    // ring of letters to read; other marks use their data-size.
+    var size = el.dataset.mark === 'small' ? 52 : el.dataset.size ? +el.dataset.size : Math.min(380, window.innerWidth - 48);
+    // The header mark sits on the dark header band, so it needs no disc of its own
+    var disc = el.dataset.disc === '1' && el.dataset.mark !== 'small';
     var uid = 'm' + (n++);
     var s = 7;
     function rnd() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
