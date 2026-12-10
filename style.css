@@ -173,6 +173,60 @@ p:last-child { margin-bottom: 0; }
 .list.training { margin-top: 0.8rem; }
 .list.training li { grid-template-columns: 12rem minmax(0, 1fr); }
 @media (max-width: 620px) { .list.training li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- home: booking first ---------- */
+.main.wide { max-width: 76rem; padding-top: 3.25rem; }
+.landing-hero { display: flex; align-items: center; gap: 2.5rem; margin-bottom: 3.5rem; }
+.landing-hero .headline { margin-bottom: 0.75rem; font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
+.landing-hero .lede { margin: 0; max-width: 38rem; font: 400 1.05rem/1.6 var(--sans); color: var(--quiet); }
+.booking-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; border-top: 1px solid var(--ink); padding-top: 1rem; margin-bottom: 1.4rem; }
+.booking-head .label { margin: 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ink); }
+.live-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--night); animation: csPulse 2.6s ease-in-out infinite; }
+@keyframes csPulse { 0%, 100% { box-shadow: 0 0 0 3px var(--night), 0 0 0 3px rgba(230, 255, 46, 0); } 50% { box-shadow: 0 0 0 3px var(--night), 0 0 0 10px rgba(230, 255, 46, 0.35); } }
+.booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.2rem; }
+.wcard { display: flex; flex-direction: column; gap: 1rem; padding: 1.6rem; background: #fbfaff; border: 1px solid var(--rule); border-radius: 22px;
+  animation: csRise 0.9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 140ms + 250ms);
+  transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.wcard:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -20px rgba(23, 20, 43, 0.5); }
+@keyframes csRise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+.wcard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.date-tile { display: grid; justify-items: center; width: 4.6rem; padding: 0.55rem 0 0.5rem; border-radius: 14px; background: var(--accent); color: #000; transition: transform 0.35s ease; }
+.wcard:hover .date-tile { transform: rotate(-4deg); }
+.date-tile span { font: 500 0.6rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.date-tile b { font: 400 2.1rem/1.05 var(--serif); }
+.wcard-when { margin: 0; text-align: right; font: 400 0.66rem/1.7 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--quiet); }
+.wcard-title { margin: 0.3rem 0 0; font: 400 2rem/1.05 var(--serif); color: var(--display); }
+.wcard-sub { margin: -0.55rem 0 0; font: italic 400 1.25rem/1.25 var(--serif); }
+.wcard-desc { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--quiet); }
+.wcard-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; border-top: 1px solid var(--rule); padding-top: 1rem; font-size: 0.85rem; color: var(--quiet); }
+.wcard.notify { background: var(--night); border-color: var(--night); color: var(--lilac); }
+.notify .label { margin: 0; color: var(--accent); }
+.notify-title { margin: 0; font: italic 400 1.75rem/1.12 var(--serif); color: var(--lilac); }
+.notify .wcard-desc { color: var(--lilac-2); }
+.notify form { margin-top: auto; display: grid; gap: 0.5rem; }
+.notify .field { min-width: 0; }
+.page .notify .btn.solid { background: var(--accent); border-color: var(--accent); color: #000; }
+.page .notify .btn.solid:hover { background: var(--lilac); border-color: var(--lilac); }
+.landing-more { margin-top: 2.5rem; font-size: var(--step--1); color: var(--quiet); }
+
+/* ---------- What is centerstudy: the constellation band ---------- */
+.constellation-band { background: var(--night); padding: 2.25rem max(16px, 2.5rem) 2.25rem; }
+.constellation-band .orbit { margin-bottom: 1.25rem; }
+.band-cap { margin: 0; text-align: center; font: 400 0.66rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.09em; color: #8f87bd; }
+
+@media (max-width: 700px) {
+  .landing-hero { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+  .booking-head .status { font-size: 0.62rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wcard, .live-dot { animation: none; } .wcard, .date-tile { transition: none; } }
+.foot > .foot-meta:only-child { margin-left: auto; }
+.constellation-band { overflow: hidden; }
+.thread-chips { display: none; }
+@media (max-width: 860px) {
+  .thread-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; margin: 0 0 1.25rem; padding: 0; }
+  .thread-chips a { display: inline-block; padding: 0.45rem 0.75rem; border: 1px solid var(--accent); border-radius: 999px; font: 500 0.6rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); text-decoration: none; }
+  .band-cap { display: none; }
+}
 /* Draft A, "Paper and night": lavender paper for reading, the night ground for the home page and footer. */
 .page { --paper: #efedf5; --ink: #221d3d; --quiet: #5a5470; --rule: #d8d4e6; --rule-strong: #a9a3c4; --display: #221d3d; --nav: #3f3aa8; --hover: #3f3aa8; --current: #221d3d; --current-line: var(--accent); --pull: #3f3aa8; --pull-line: var(--accent); --btn-bg: #221d3d; --btn-ink: var(--accent); --note-bg: var(--night); --note-ink: var(--lilac); --note-line: var(--night); --note-label: var(--accent); }
 .page .group-label { border-bottom-color: #221d3d; }
