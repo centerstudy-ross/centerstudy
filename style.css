@@ -159,6 +159,20 @@ p:last-child { margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-spin, .cs-letter { animation: none; } .btn { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* photographs, after the archive's plates */
+.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin: 0 0 3.5rem; }
+.plate { margin: 0; }
+.plate img, .plate .ghost { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--rule); }
+.plate .ghost { display: grid; place-items: center; border: 1px dashed var(--rule-strong); background: transparent; font: 400 0.66rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--quiet); }
+.plate figcaption { margin-top: 0.4rem; font: 400 0.66rem/1.4 var(--mono); color: var(--quiet); }
+.aside-link { margin: 0 0 1rem; font-size: var(--step--1); color: var(--quiet); max-width: 42rem; }
+@media (max-width: 620px) { .plates { grid-template-columns: minmax(0, 1fr); } }
+.footnote { margin-top: 0.6rem; font: 400 0.72rem/1.5 var(--mono); color: var(--quiet); }
+.list-label { margin: 2.4rem 0 0; font: 500 0.68rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.09em; color: var(--quiet); }
+.list.training { margin-top: 0.8rem; }
+.list.training li { grid-template-columns: 12rem minmax(0, 1fr); }
+@media (max-width: 620px) { .list.training li { grid-template-columns: minmax(0, 1fr); } }
 /* Draft A, "Paper and night": lavender paper for reading, the night ground for the home page and footer. */
 .page { --paper: #efedf5; --ink: #221d3d; --quiet: #5a5470; --rule: #d8d4e6; --rule-strong: #a9a3c4; --display: #221d3d; --nav: #3f3aa8; --hover: #3f3aa8; --current: #221d3d; --current-line: var(--accent); --pull: #3f3aa8; --pull-line: var(--accent); --btn-bg: #221d3d; --btn-ink: var(--accent); --note-bg: var(--night); --note-ink: var(--lilac); --note-line: var(--night); --note-label: var(--accent); }
 .page .group-label { border-bottom-color: #221d3d; }
